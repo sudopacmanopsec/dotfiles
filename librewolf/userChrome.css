@@ -26,3 +26,6 @@ input {
   border-radius: 0px !important;
 }
 
+*:not([class*="icon" i]):not([class*="fa-"]):not(i) {
+  font-family: "Iosevka Nerd Font Propo" !important;
+}
