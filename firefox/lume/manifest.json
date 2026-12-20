@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "name": "Lume",
+  "version": "1.0.0",
+  "description": "A muted violet, rose and teal theme matching the Lume desktop palette.",
+  "theme": {
+    "colors": {
+      "frame": "#12101e",
+      "tab_background_text": "#a9a2b9",
+      "tab_text": "#d8d0e4",
+      "tab_line": "#d0a0b8",
+      "toolbar": "#1e1a2c",
+      "toolbar_text": "#d8d0e4",
+      "toolbar_field": "#12101e",
+      "toolbar_field_text": "#d8d0e4",
+      "toolbar_field_border": "#302c42",
+      "toolbar_field_focus": "#1e1a2c",
+      "toolbar_field_text_focus": "#d8d0e4",
+      "toolbar_field_border_focus": "#d0a0b8",
+      "toolbar_top_separator": "#302c42",
+      "toolbar_bottom_separator": "#302c42",
+      "toolbar_vertical_separator": "#302c42",
+      "bookmark_text": "#d8d0e4",
+      "button_background_hover": "#302c42",
+      "button_background_active": "#3a334e",
+      "icons": "#b8afc9",
+      "icons_attention": "#d0a0b8",
+      "ntp_background": "#12101e",
+      "ntp_text": "#d8d0e4",
+      "popup": "#1e1a2c",
+      "popup_text": "#d8d0e4",
+      "popup_border": "#302c42",
+      "sidebar": "#12101e",
+      "sidebar_text": "#d8d0e4",
+      "sidebar_border": "#302c42",
+      "sidebar_highlight": "#302c42",
+      "sidebar_highlight_text": "#d8d0e4",
+      "tab_loading": "#88c0b8"
+    }
+  }
+}
