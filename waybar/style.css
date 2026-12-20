@@ -1,18 +1,18 @@
-/* Tokyo Night, dimmed. Blue accents on a purple-tinted dark base. */
+/* Lume — Dark */
 
 @define-color white     #ffffff;
-@define-color dimwhite  rgba(255, 255, 255, 0.45);
-@define-color bg        #1a1b26;
-@define-color surface   #1f2030;
-@define-color border    #2a2c42;
-@define-color muted     #414868;
-@define-color fg        #c0caf5;
-@define-color blue      #7aa2f7;
-@define-color purple    #bb9af7;
-@define-color cyan      #7dcfff;
-@define-color green     #9ece6a;
-@define-color yellow    #e0af68;
-@define-color red       #f7768e;
+@define-color dimwhite  rgba(216, 208, 228, 0.45);
+@define-color bg        #12101e;
+@define-color surface   #1e1a2c;
+@define-color border    #302c42;
+@define-color muted     #68647e;
+@define-color fg        #d8d0e4;
+@define-color blue      #a0c8e0;
+@define-color purple    #d0a0b8;
+@define-color cyan      #88c0b8;
+@define-color green     #a8d4b8;
+@define-color yellow    #c4b080;
+@define-color red       #c49080;
 
 * {
   font-family: 'JetBrainsMono Nerd Font Propo';
@@ -50,15 +50,15 @@ window#waybar {
   padding: 0 8px;
 }
 
-/* Tux (click: rofi, right-click: foot) */
+/* Tux */
 #custom-tux {
-  color: @blue;
+  color: #5277C3;
   font-size: 14px;
   min-width: 18px;
-  border-bottom-color: @blue;
+  border-bottom-color: @purple;
 }
 
-/* Mango tags: 1px border all around when inactive, thick blue bottom when active */
+/* Mango tags */
 .tag {
   background-color: @surface;
   border: 1px solid @border;
@@ -67,18 +67,41 @@ window#waybar {
   min-width: 10px;
   color: @muted;
 }
-.tag label           { color: @muted; background-color: transparent; }
 
-.tag.occupied        { border-bottom: 2px solid #565f89; color: #565f89; }
-.tag.occupied label  { color: #565f89; }
+.tag label {
+  color: @muted;
+  background-color: transparent;
+}
 
-.tag.focused         { background-color: #25263a; border-bottom: 2px solid @blue; color: @white; }
-.tag.focused label   { color: @white; }
+.tag.occupied {
+  border-bottom: 2px solid #68647e;
+  color: #8a8498;
+}
 
-.tag.urgent          { border-bottom: 2px solid @red; color: @red; }
-.tag.urgent label    { color: @red; }
+.tag.occupied label {
+  color: #8a8498;
+}
 
-/* Taskbar app pills */
+.tag.focused {
+  background-color: #262236;
+  border-bottom: 2px solid @purple;
+  color: @white;
+}
+
+.tag.focused label {
+  color: @white;
+}
+
+.tag.urgent {
+  border-bottom: 2px solid @red;
+  color: @red;
+}
+
+.tag.urgent label {
+  color: @red;
+}
+
+/* Taskbar */
 #taskbar {
   background-color: transparent;
   border: none;
@@ -99,19 +122,32 @@ window#waybar {
   opacity: 0.65;
   transition: all 90ms ease-in-out;
 }
-#taskbar button:hover  { opacity: 1; }
-#taskbar button.active { opacity: 1; border-bottom-color: @blue; }
 
-/* Music: note icon when idle, grows with the track name */
+#taskbar button:hover {
+  opacity: 1;
+}
+
+#taskbar button.active {
+  opacity: 1;
+  border-bottom-color: @purple;
+}
+
+/* Music */
 #custom-music         { color: @fg; }
 #custom-music.idle    { color: @muted; }
 #custom-music.paused  { color: @muted; }
 #custom-music.playing { color: @fg; }
 
-/* No app behind them: muted white */
-#tray                     { color: @dimwhite; }
+#custom-music.playing label { color: @fg; }
+#custom-music.paused label  { color: @muted; }
+#custom-music.idle label    { color: @muted; }
 
-/* Modules that open an app */
+/* Tray */
+#tray {
+  color: @dimwhite;
+}
+
+/* System modules */
 #cpu          { color: @cyan; }
 #memory       { color: @blue; }
 #temperature  { color: @fg; }
@@ -122,33 +158,28 @@ window#waybar {
 #pulseaudio.muted { color: @muted; }
 
 #clock {
-  color: @green;
+  color: @yellow;
   font-weight: 600;
   border-bottom-color: @purple;
 }
 
+/* Tooltips */
 tooltip {
   background-color: @bg;
   border: 1px solid @muted;
   padding: 2px;
 }
+
 tooltip label {
   font-family: 'JetBrainsMono Nerd Font Propo';
   font-size: 12px;
   color: @fg;
 }
 
-/* all tags in one pill (colours and underlines come from the script) */
-/* Single outer pill with equal 1px top/bottom/side borders */
-/* If using the single #custom-tags pill: */
+/* Optional single tags pill */
 #custom-tags {
   background-color: @surface;
   border: 1px solid @border;
   margin: 3px 2px;
   padding: 0 2px;
 }
-
-/* music colour has to target the label inside, since * { color } hits it directly */
-#custom-music.playing label { color: @fg; }
-#custom-music.paused label  { color: #565f89; }
-#custom-music.idle label    { color: @muted; }
