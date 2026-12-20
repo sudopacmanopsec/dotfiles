@@ -1,6 +1,7 @@
-# tokyo-dotfiles
+# dotfiles
+# currently using Lume theme for mangowm, waybar etc. - https://github.com/danfry1/lume
 
-mangowm / sway + Tokyo Night. Waybar, Swaybar mako, rofi, foot, wezterm. this is a personal repo, use if you wish, but it might be broken for you lol. btw the apps on waybar are active apps, not pinned, click on them and go to them!, also read the files and see what they do!
+mangowm / sway + Waybar, Swaybar mako, rofi, foot, wezterm. this is a personal repo, use if you wish, but it might be broken for you lol. btw the apps on waybar are active apps, not pinned, click on them and go to them!, also read the files and see what they do!
 
 ## (Mango)
 
@@ -45,8 +46,8 @@ also mv the keyview file and chmod +x it, update the autostart.conf with that pa
 ## Install
 
 ```sh
-git clone https://github.com/sudopacmanopsec/tokyo-dotfiles.git ~/tokyo-dotfiles
-cd ~/tokyo-dotfiles
+git clone https://github.com/sudopacmanopsec/dotfiles.git ~/dotfiles
+cd ~/dotfiles
 ./install.sh
 ```
 
