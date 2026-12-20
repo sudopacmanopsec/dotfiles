@@ -61,7 +61,7 @@ config.enable_tab_bar = true
 config.tab_bar_at_bottom = true
 config.hide_tab_bar_if_only_one_tab = false
 
-config.color_scheme = "Tokyo Night"
+config.color_scheme = "Lume"
 config.colors = {
     tab_bar = {
         background = "#16161e",
