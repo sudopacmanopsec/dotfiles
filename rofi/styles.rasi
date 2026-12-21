@@ -1,5 +1,6 @@
 /*
- * Tokyo Night rofi theme (compact, square, tall)
+ * Lume rofi theme
+ * Compact, square, minimal
  */
 
 configuration {
@@ -27,14 +28,22 @@ configuration {
 }
 
 * {
-  bg:          #1a1b26;
-  bg-alt:      #1f2030;
-  fg:          #c0caf5;
-  muted:       #414868;
-  accent:      #7aa2f7;
-  accent-alt:  #bb9af7;
-  accent-dim:  #2a2c42;
-  urgent:      #f7768e;
+  bg:          #12101e;
+  bg-alt:      #1e1a2c;
+  surface:     #262236;
+  border:      #302c42;
+
+  fg:          #d8d0e4;
+  subtext:     #b0a8c4;
+  muted:       #7e7896;
+
+  lavender:    #b8a0e0;
+  rose:        #d0a0b8;
+  peach:       #e8b4a0;
+  sage:        #a0d4a8;
+  sky:         #8cc0e0;
+  teal:        #88c0b8;
+  urgent:      #c49080;
 
   background-color: transparent;
   text-color:       @fg;
@@ -49,7 +58,7 @@ window {
   width:            320px;
   background-color: @bg;
   border:           1px;
-  border-color:     @accent-dim;
+  border-color:     @border;
   border-radius:    0px;
 }
 
@@ -59,31 +68,33 @@ mainbox {
   children: [ inputbar, listview ];
 }
 
-/* ---------- search bar ---------- */
+/* ---------- SEARCH BAR ---------- */
+
 inputbar {
   children:         [ textbox-prompt-colon, entry ];
   spacing:          8px;
   padding:          5px 10px;
   background-color: @bg-alt;
   border:           0px 0px 2px 0px;
-  border-color:     @accent-alt;
+  border-color:     @lavender;
   border-radius:    0px;
 }
 
 textbox-prompt-colon {
   expand:     false;
   str:        "❯";
-  text-color: @accent;
+  text-color: @lavender;
 }
 
 entry {
   placeholder:       " Search…";
   placeholder-color: @muted;
   text-color:        @fg;
-  cursor-color:      @accent;
+  cursor-color:      @lavender;
 }
 
-/* ---------- results ---------- */
+/* ---------- RESULTS ---------- */
+
 listview {
   lines:        12;
   columns:      1;
@@ -110,29 +121,37 @@ element-text {
   highlight:      inherit;
 }
 
+/* Normal entries */
+
 element normal.normal,
 element alternate.normal {
   background-color: transparent;
   text-color:       @fg;
-  highlight:        bold #bb9af7;
+  highlight:        bold #b8a0e0;
 }
+
+/* Selected entry */
 
 element selected.normal,
 element selected.active {
-  background-color: @accent;
-  text-color:       #1a1b26;
-  highlight:        bold underline #1a1b26;
+  background-color: @surface;
+  text-color:       @fg;
+  highlight:        bold underline #b8a0e0;
 }
+
+/* Active windows */
 
 element normal.active,
 element alternate.active {
-  text-color: @accent-alt;
-  highlight:  bold #bb9af7;
+  text-color: @sky;
+  highlight:  bold #8cc0e0;
 }
+
+/* Urgent entries */
 
 element normal.urgent,
 element alternate.urgent,
 element selected.urgent {
   text-color: @urgent;
+  highlight:  bold #c49080;
 }
-
