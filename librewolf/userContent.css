@@ -1,6 +1,0 @@
-/* Force square corners on all websites and internal about: pages */
-*, *::before, *::after {
-  border-radius: 0px !important;
-}
-* { font-family: "Iosevka Nerd Font Propo" !important; }
-
