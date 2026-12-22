@@ -1,49 +1,45 @@
 # dotfiles
-# currently using Lume theme for mangowm, waybar etc. - https://github.com/danfry1/lume
 
-mangowm / sway + Waybar, Swaybar mako, rofi, foot, wezterm. this is a personal repo, use if you wish, but it might be broken for you lol. btw the apps on waybar are active apps, not pinned, click on them and go to them!, also read the files and see what they do!
+Personal Wayland desktop configuration, currently themed with [Lume](https://github.com/danfry1/lume).
 
-## (Mango)
+This repository contains my MangoWM setup and supporting desktop configs. It is primarily configured around my own machines, so expect to adjust paths, applications, monitor settings and dependencies before using it.
 
-waybar
-![waybar](screenshots/bar.png)
+## Screenshots
 
-mangowm with terminal
-![full](screenshots/full.png)
+### MangoWM
 
-## (Sway)
-sway with terminal:
+![Waybar](screenshots/bar.png)
 
-![full](screenshots/sway.png)
+![MangoWM desktop](screenshots/full.png)
 
-swaybar:
+### Sway
 
-![full](screenshots/swaybar.png)
+![Sway desktop](screenshots/sway.png)
 
+![Swaybar](screenshots/swaybar.png)
 
-## Global pics
-mako:
+### Other components
 
 ![Mako](screenshots/mako.png)
 
-rofi:
-<img src="screenshots/rofi.png" alt="rofi" height="300">
+<img src="screenshots/rofi.png" alt="Rofi" height="300">
 
-## What's in this repo
+## Repository layout
 
-| Dir      | location                              |
-| -------- | ------------------------------------- |
-| `waybar/`| status bar                            |
-| `mako/`  | notifications                         |
-| `mango/` | mangowm (`config.conf`, binds, autostart) |
-| `foot/`  | terminal (`foot.ini`)                 |
-| `wezterm/`| terminal (`wezterm.lua`)             |
-| `rofi/`  | launcher (`styles.rasi`, scripts)     |
+| Directory | Contents |
+| --- | --- |
+| `mango/` | MangoWM configuration, keybindings and autostart |
+| `waybar/` | Waybar configuration, styling and scripts |
+| `mako/` | Notification daemon configuration |
+| `rofi/` | Rofi launcher theme and scripts |
+| `firefox/` | Browser theme/customisation files |
+| `screenshots/` | Desktop screenshots |
 
-double click left whats played on waybar for repeat, right click for next, middle click for previous, left click for pause, SUPER+scroll can change workspaces, ALT+\ allows for floating windows, etc. look into code for more info!
-also mv the keyview file and chmod +x it, update the autostart.conf with that path if needed, keyview is a python script so nothing but gtk4, gtk4 layer shell, and python3-gobject needed
+The terminal, editor and other application configurations live in their own repositories.
 
 ## Install
+
+Clone the repository and run the installer:
 
 ```sh
 git clone https://github.com/sudopacmanopsec/dotfiles.git ~/dotfiles
@@ -51,79 +47,44 @@ cd ~/dotfiles
 ./install.sh
 ```
 
-`install.sh` copies each folder into `~/.config` and keeps a numbered backup
-(`file.~1~`) of anything it replaces. It does not touch `~/.zshrc`, so that is
-the manual `cp` line above. **Read "Before you install" first.**
+The installer copies the `waybar/`, `mako/`, `mango/` and `rofi/` directories into `${XDG_CONFIG_HOME:-~/.config}`. Existing destination directories are backed up with a timestamp suffix before files are copied.
+
+It also installs optional scripts from `bin/` and the `keyview` overlay when those paths exist in the repository. It does not install the Firefox files; apply those manually to the appropriate browser profile.
+
+## Before using
+
+These configs are personal rather than a universal setup. Check the following before relying on them:
+
+- **Applications:** Install the programs launched by the Mango keybindings and autostart entries. Change commands to match the applications you use.
+- **Monitor configuration:** Review monitor names, resolutions, refresh rates, positions and layout rules in `mango/config.conf`.
+- **Autostart:** Review every command in `mango/autostart.conf`. Remove or change anything you do not use.
+- **File paths:** Replace machine-specific paths, including wallpaper paths, with paths that exist on your system.
+- **Waybar scripts:** Check the scripts and their dependencies. The installer marks scripts in `~/.config/waybar/scripts` executable.
+- **Fonts and icons:** Install the font families and icon fonts referenced by the Waybar and Rofi stylesheets, or change the configured names to match your system.
+- **Hardware-specific environment variables:** Keep only settings appropriate for your graphics driver and compositor. NVIDIA-specific variables are not required on an AMD-only system.
+- **Firefox:** The files in `firefox/` are not copied by the installer. Back up your browser profile before applying browser customisations.
 
 ## Dependencies
 
-### Required
+The exact requirements depend on which parts of the repository you use. Common components include:
 
-| What                    | reason                                      |
-| ----------------------- | ------------------------------------------- |
-| mangowm (+ wlroots 0.19, scenefx) | the compositor                    |
-| waybar **0.14+**        | needs the `ext/workspaces` module           |
-| mako                    | notifications                               |
-| foot                    | terminal                                    |
-| rofi                    | launcher                                    |
-| playerctl               | media pill and its click actions            |
-| pavucontrol             | volume click action                         |
-| PipeWire or PulseAudio  | provides `pactl` for the volume module      |
-| grim, slurp             | screenshots                                 |
-| gtk4 py3-gobject        | keyview lol                                 |
-| starship                | prompt                                      |
-| JetBrains Mono          | waybar and rofi                             |
-| Iosevka                 | foot                                        |
-| Nerd Font symbols       | icon glyphs in the bar, rofi and foot       |
-| Papirus icon theme      | rofi icons                                  |
+- MangoWM or Sway, depending on the session
+- Waybar
+- Mako
+- Rofi
+- The applications referenced by your keybindings and autostart
+- The utilities referenced by Waybar modules and scripts (for example, media, audio, clipboard and screenshot tools)
+- The fonts and icon fonts referenced by the stylesheets
 
-**Don't install:**
+Check the config files and scripts for the commands they call; install the corresponding packages for your distribution.
 
-- Both `pulseaudio` and `pipewire-pulse`. They conflict, pick one.
-
-## Before you install (so nothing breaks)
-
-**1. Back up what you have.**
+## Useful checks
 
 ```sh
-mkdir -p ~/config-backup
-cp -r ~/.config/{waybar,mako,mango,foot,rofi} ~/config-backup/ 2>/dev/null
-cp ~/.zshrc ~/config-backup/ 2>/dev/null
+waybar
+rofi -show drun
+notify-send "Test" "Mako is working"
+fc-list | grep -iE 'nerd|iosevka|jetbrains'
 ```
 
-**2. Fonts first.** If the fonts below are missing, the bar shows empty boxes
-instead of icons. After installing them, run `fc-cache -fv` and check with
-`fc-list | grep -iE "jetbrains|iosevka|symbols"`.
-
-**3. After installing, change these to match your machine.**
-
-- **Paths and username.** Search the mango files and `rofi/scripts/` for
-  `/home/`, which points at another user's home. Replace it with yours.
-- **Autostart and binds.** Every command launched from
-  `mango/autostart.conf` and `mango/bind.conf` has to be installed. A bind that
-  launches a missing app does nothing, with no error.
-- **Display settings.** Monitor names, scale and refresh rate in
-  `mango/config.conf` are specific to one machine. Check yours and update them.
-  The same goes for keyboard layout and touchpad settings.
-- **Wallpaper script.** Open `rofi/scripts/wallpaper.sh` and check which
-  wallpaper tool it calls, then install that tool and point the script at your
-  wallpaper folder.
-- **Logo.** `waybar/config.jsonc` has a distro logo glyph in the `custom/void`
-  block. Use `\uf32e` for Void or `\uf30d` for Gentoo.
-- **Volume mute action.** If the config calls `pamixer -t` and you don't have
-  `pamixer`, change it to `pactl set-sink-mute @DEFAULT_SINK@ toggle`.
-- **Fonts by name.** If you installed plain fonts instead of the patched Nerd
-  Font versions, change the font names in `waybar/style.css`,
-  `rofi/styles.rasi` and the `font=` line in `foot/foot.ini` to the families
-  you have, and add `Symbols Nerd Font` as a fallback.
-- **Desktops.** The battery pill hides itself without a battery, and the
-  bluetooth pill hides without a controller. Nothing to change.
-
-**4. Check each piece after the first login.**
-
-```sh
-waybar                        # run in a terminal to see any errors
-rofi -show drun               # prints theme errors if the theme is broken
-notify-send "test" "hello"    # tests mako
-fc-list | grep -i nerd        # confirms icon fonts
-```
+Run these individually to check the relevant components.
