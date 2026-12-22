@@ -1,28 +1,8 @@
 # dotfiles
 
-Personal Wayland desktop configuration, currently themed with [Lume](https://github.com/danfry1/lume).
+Personal Wayland desktop configuration themed with [Lume](https://github.com/danfry1/lume).
 
-This repository contains my MangoWM setup and supporting desktop configs. It is primarily configured around my own machines, so expect to adjust paths, applications, monitor settings and dependencies before using it.
-
-## Screenshots
-
-### MangoWM
-
-![Waybar](screenshots/bar.png)
-
-![MangoWM desktop](screenshots/full.png)
-
-### Sway
-
-![Sway desktop](screenshots/sway.png)
-
-![Swaybar](screenshots/swaybar.png)
-
-### Other components
-
-![Mako](screenshots/mako.png)
-
-<img src="screenshots/rofi.png" alt="Rofi" height="300">
+This repository contains my MangoWM setup and supporting desktop configurations. It is tailored to my machines, so review the application commands, monitor settings, file paths and dependencies before using it.
 
 ## Repository layout
 
@@ -31,11 +11,10 @@ This repository contains my MangoWM setup and supporting desktop configs. It is 
 | `mango/` | MangoWM configuration, keybindings and autostart |
 | `waybar/` | Waybar configuration, styling and scripts |
 | `mako/` | Notification daemon configuration |
-| `rofi/` | Rofi launcher theme and scripts |
-| `firefox/` | Browser theme/customisation files |
-| `screenshots/` | Desktop screenshots |
+| `rofi/` | Rofi launcher theme and wallpaper script |
+| `firefox/` | Firefox theme customisation files |
 
-The terminal, editor and other application configurations live in their own repositories.
+The terminal and editor configurations are maintained in separate repositories.
 
 ## Install
 
@@ -47,38 +26,61 @@ cd ~/dotfiles
 ./install.sh
 ```
 
-The installer copies the `waybar/`, `mako/`, `mango/` and `rofi/` directories into `${XDG_CONFIG_HOME:-~/.config}`. Existing destination directories are backed up with a timestamp suffix before files are copied.
+The installer copies the `mango/`, `mako/`, `rofi/` and `waybar/` directories into `${XDG_CONFIG_HOME:-~/.config}`. Existing destination directories are backed up with a timestamp suffix before the files are copied.
 
-It also installs optional scripts from `bin/` and the `keyview` overlay when those paths exist in the repository. It does not install the Firefox files; apply those manually to the appropriate browser profile.
+The Firefox files are not installed automatically. Apply them manually to the appropriate browser profile.
 
 ## Before using
 
-These configs are personal rather than a universal setup. Check the following before relying on them:
+These configurations are personal rather than a universal setup. Review the following:
 
-- **Applications:** Install the programs launched by the Mango keybindings and autostart entries. Change commands to match the applications you use.
-- **Monitor configuration:** Review monitor names, resolutions, refresh rates, positions and layout rules in `mango/config.conf`.
-- **Autostart:** Review every command in `mango/autostart.conf`. Remove or change anything you do not use.
-- **File paths:** Replace machine-specific paths, including wallpaper paths, with paths that exist on your system.
-- **Waybar scripts:** Check the scripts and their dependencies. The installer marks scripts in `~/.config/waybar/scripts` executable.
-- **Fonts and icons:** Install the font families and icon fonts referenced by the Waybar and Rofi stylesheets, or change the configured names to match your system.
-- **Hardware-specific environment variables:** Keep only settings appropriate for your graphics driver and compositor. NVIDIA-specific variables are not required on an AMD-only system.
-- **Firefox:** The files in `firefox/` are not copied by the installer. Back up your browser profile before applying browser customisations.
+- **Applications:** Install the applications launched by the Mango keybindings, Waybar modules and autostart entries. Change commands to match your setup.
+- **Monitors and sensors:** Update the monitor names, resolutions, refresh rates and positions in `mango/config.conf`. The Waybar temperature module also uses a machine-specific hwmon path.
+- **Autostart and wallpaper:** Review `mango/autostart.conf` and replace the wallpaper path with one that exists on your system.
+- **External screenshot helper:** The Mango keybindings call `~/.local/bin/screenshot`, which is not included in this repository.
+- **Waybar scripts:** The installer marks scripts in `waybar/scripts/` executable. Their external command dependencies are listed below.
+- **Fonts and icons:** The styles reference JetBrainsMono Nerd Font Propo, Iosevka Nerd Font Propo and the Papirus icon theme. MangoWM also specifies the Bibata-Modern-Classic cursor theme.
+- **Firefox:** The files in `firefox/` are not copied by the installer. Back up your browser profile before applying them.
 
 ## Dependencies
 
-The exact requirements depend on which parts of the repository you use. Common components include:
+Install the components you use; some are only needed for particular keybindings, modules or scripts.
 
-- MangoWM or Sway, depending on the session
+**Desktop components**
+- MangoWM
 - Waybar
 - Mako
 - Rofi
-- The applications referenced by your keybindings and autostart
-- The utilities referenced by Waybar modules and scripts (for example, media, audio, clipboard and screenshot tools)
-- The fonts and icon fonts referenced by the stylesheets
 
-Check the config files and scripts for the commands they call; install the corresponding packages for your distribution.
+**Applications and utilities referenced by the configs**
+- `alacritty` — MangoWM terminal keybinding
+- `foot` — terminal launched by Waybar actions
+- `librewolf` — browser keybinding
+- `thunar` — file-manager keybinding
+- `cliphist` and `wl-clipboard` — clipboard history and `wl-copy`/`wl-paste`
+- `rofimoji` — emoji selector
+- `swaybg` — wallpaper
+- `playerctl` — Waybar media controls
+- `jq` — Waybar tag scripts
+- `pavucontrol`, `pactl` and `wpctl` — audio controls
+- `btop` — system monitor opened from Waybar
+- `nmtui` — network manager interface opened from Waybar
+- `notify-send` — notifications used by the wallpaper script
+- `mmsg` — MangoWM IPC commands used by Waybar scripts
+
+The screenshot helper invoked by the keybindings is external and must be supplied separately if you want those bindings to work.
+
+**Fonts, icons and cursor**
+- JetBrainsMono Nerd Font Propo
+- Iosevka Nerd Font Propo
+- Papirus icon theme
+- Bibata-Modern-Classic cursor theme
+
+Some commands, such as `pkill`, `ls`, `grep`, `sed`, `tr` and `sleep`, are standard system utilities rather than project-specific dependencies. Package names may differ between distributions.
 
 ## Useful checks
+
+Run these individually to check the relevant components:
 
 ```sh
 waybar
@@ -86,5 +88,3 @@ rofi -show drun
 notify-send "Test" "Mako is working"
 fc-list | grep -iE 'nerd|iosevka|jetbrains'
 ```
-
-Run these individually to check the relevant components.
