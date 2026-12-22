@@ -37,10 +37,9 @@ These configurations are personal rather than a universal setup. Review the foll
 - **Applications:** Install the applications launched by the Mango keybindings, Waybar modules and autostart entries. Change commands to match your setup.
 - **Monitors and sensors:** Update the monitor names, resolutions, refresh rates and positions in `mango/config.conf`. The Waybar temperature module also uses a machine-specific hwmon path.
 - **Autostart and wallpaper:** Review `mango/autostart.conf` and replace the wallpaper path with one that exists on your system.
-- **External screenshot helper:** The Mango keybindings call `~/.local/bin/screenshot`, which is not included in this repository.
 - **Waybar scripts:** The installer marks scripts in `waybar/scripts/` executable. Their external command dependencies are listed below.
 - **Fonts and icons:** The styles reference JetBrainsMono Nerd Font Propo, Iosevka Nerd Font Propo and the Papirus icon theme. MangoWM also specifies the Bibata-Modern-Classic cursor theme.
-- **Firefox:** The files in `firefox/` are not copied by the installer. Back up your browser profile before applying them.
+- **Firefox:** The files in `firefox/` are not copied by the installer. they're to install or add to manually if you want to.
 
 ## Dependencies
 
