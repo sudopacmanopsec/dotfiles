@@ -1,13 +1,18 @@
 #!/bin/sh
+<<<<<<< Updated upstream
 # Install dotfiles from this repository into ~/.config.
 # Existing config directories are backed up before installation.
 # Portable across GNU and BSD userlands.
+=======
+# Install dotfiles into ~/.config.
+# Existing config directories are backed up before installation.
+# POSIX-compatible (GNU and BSD userlands).
+>>>>>>> Stashed changes
 
 set -e
 
 REPO="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
-BINDIR="$HOME/.local/bin"
 STAMP=$(date +%Y%m%d-%H%M%S)
 
 mkdir -p "$CONFIG"
@@ -32,6 +37,7 @@ for name in waybar mako mango rofi; do
     echo "installed $name -> $dest"
 done
 
+<<<<<<< Updated upstream
 # Optional helper scripts.
 if [ -d "$REPO/bin" ]; then
     mkdir -p "$BINDIR"
@@ -62,3 +68,16 @@ fi
 
 echo
 echo "Done. Make sure ~/.local/bin is in your PATH, then restart Waybar and reload MangoWM."
+=======
+# Ensure Waybar scripts are executable.
+if [ -d "$CONFIG/waybar/scripts" ]; then
+    for script in "$CONFIG/waybar/scripts/"*; do
+        [ -f "$script" ] || continue
+        chmod +x "$script"
+    done
+fi
+
+echo
+echo "Done."
+echo "Restart Waybar and reload MangoWM if necessary."
+>>>>>>> Stashed changes
