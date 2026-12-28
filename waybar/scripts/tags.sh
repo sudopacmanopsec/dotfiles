@@ -16,15 +16,15 @@ render() {
     | {
         text: ($t | map(
             if .is_urgent then
-              "<span background=\"#2b1e28\" foreground=\"#f7768e\" underline=\"single\" underline_color=\"#f7768e\">  \(.index)  </span>"
+              "<span background=\"#43242b\" foreground=\"#c4746e\" underline=\"single\" underline_color=\"#c4746e\">  \(.index)  </span>"
             elif .is_active then
-              "<span background=\"#25263a\" foreground=\"#ffffff\" underline=\"single\" underline_color=\"#7aa2f7\">  \(.index)  </span>"
+              "<span background=\"#282727\" foreground=\"#c5c9c5\" underline=\"single\" underline_color=\"#8ba4b0\">  \(.index)  </span>"
             elif .client_count > 0 then
-              "<span foreground=\"#7982a9\" underline=\"single\" underline_color=\"#565f89\">  \(.index)  </span>"
+              "<span foreground=\"#a6a69c\" underline=\"single\" underline_color=\"#737c73\">  \(.index)  </span>"
             else
-              "<span foreground=\"#414868\">  \(.index)  </span>"
+              "<span foreground=\"#625e5a\">  \(.index)  </span>"
             end
-          ) | join("<span foreground=\"#2a2c42\">│</span>")),
+          ) | join("<span foreground=\"#393836\">│</span>")),
         tooltip: ($t | map("\(.index): \(.client_count) window(s)") | join("\n")),
         class: "tags"
       }')

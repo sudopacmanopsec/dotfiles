@@ -1,8 +1,8 @@
-# Lume Colors
-background-color=#1e1a2c
-text-color=#d8d0e4
-progress-color=over #b8a0e0
-border-color=#b8a0e0
+# Kanagawa Dragon Colors
+background-color=#181616
+text-color=#c5c9c5
+progress-color=over #393836
+border-color=#8ba4b0
 border-size=2
 
 # Sharp corners
@@ -25,3 +25,6 @@ icon-path=/usr/share/icons/Papirus
 
 default-timeout=6000
 ignore-timeout=0
+
+[urgency=critical]
+border-color=#c4746e

@@ -1,5 +1,5 @@
 /*
- * Lume rofi theme
+ * Kanagawa Dragon rofi theme
  * Compact, square, minimal
  */
 
@@ -28,22 +28,17 @@ configuration {
 }
 
 * {
-  bg:          #12101e;
-  bg-alt:      #1e1a2c;
-  surface:     #262236;
-  border:      #302c42;
+  bg:          #181616;
+  bg-alt:      #1d1c19;
+  surface:     #282727;
+  border:      #393836;
 
-  fg:          #d8d0e4;
-  subtext:     #b0a8c4;
-  muted:       #7e7896;
+  fg:          #c5c9c5;
+  muted:       #737c73;
 
-  lavender:    #b8a0e0;
-  rose:        #d0a0b8;
-  peach:       #e8b4a0;
-  sage:        #a0d4a8;
-  sky:         #8cc0e0;
-  teal:        #88c0b8;
-  urgent:      #c49080;
+  accent:      #8ba4b0;
+  active:      #8a9a7b;
+  urgent:      #c4746e;
 
   background-color: transparent;
   text-color:       @fg;
@@ -76,21 +71,21 @@ inputbar {
   padding:          5px 10px;
   background-color: @bg-alt;
   border:           0px 0px 2px 0px;
-  border-color:     @lavender;
+  border-color:     @accent;
   border-radius:    0px;
 }
 
 textbox-prompt-colon {
   expand:     false;
   str:        "❯";
-  text-color: @lavender;
+  text-color: @accent;
 }
 
 entry {
   placeholder:       " Search…";
   placeholder-color: @muted;
   text-color:        @fg;
-  cursor-color:      @lavender;
+  cursor-color:      @accent;
 }
 
 /* ---------- RESULTS ---------- */
@@ -127,7 +122,7 @@ element normal.normal,
 element alternate.normal {
   background-color: transparent;
   text-color:       @fg;
-  highlight:        bold #b8a0e0;
+  highlight:        bold #8ba4b0;
 }
 
 /* Selected entry */
@@ -136,15 +131,15 @@ element selected.normal,
 element selected.active {
   background-color: @surface;
   text-color:       @fg;
-  highlight:        bold underline #b8a0e0;
+  highlight:        bold underline #8ba4b0;
 }
 
 /* Active windows */
 
 element normal.active,
 element alternate.active {
-  text-color: @sky;
-  highlight:  bold #8cc0e0;
+  text-color: @active;
+  highlight:  bold #8a9a7b;
 }
 
 /* Urgent entries */
@@ -153,5 +148,5 @@ element normal.urgent,
 element alternate.urgent,
 element selected.urgent {
   text-color: @urgent;
-  highlight:  bold #c49080;
+  highlight:  bold #c4746e;
 }

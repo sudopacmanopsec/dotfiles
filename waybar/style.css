@@ -1,18 +1,18 @@
-/* Lume — Dark */
+/* Kanagawa Dragon */
 
-@define-color white     #ffffff;
-@define-color dimwhite  rgba(216, 208, 228, 0.45);
-@define-color bg        #12101e;
-@define-color surface   #1e1a2c;
-@define-color border    #302c42;
-@define-color muted     #68647e;
-@define-color fg        #d8d0e4;
-@define-color blue      #a0c8e0;
-@define-color purple    #d0a0b8;
-@define-color cyan      #88c0b8;
-@define-color green     #a8d4b8;
-@define-color yellow    #c4b080;
-@define-color red       #c49080;
+@define-color white     #c5c9c5;
+@define-color dimwhite  rgba(197, 201, 197, 0.45);
+@define-color bg        #181616;
+@define-color surface   #1d1c19;
+@define-color border    #393836;
+@define-color muted     #737c73;
+@define-color fg        #c5c9c5;
+@define-color blue      #8ba4b0;
+@define-color purple    #a292a3;
+@define-color cyan      #8ea4a2;
+@define-color green     #8a9a7b;
+@define-color yellow    #c4b28a;
+@define-color red       #c4746e;
 
 * {
   font-family: 'JetBrainsMono Nerd Font Propo';
@@ -52,7 +52,7 @@ window#waybar {
 
 /* Tux */
 #custom-tux {
-  color: #5277C3;
+  color: #8ba4b0;
   font-size: 14px;
   min-width: 18px;
   border-bottom-color: @purple;
@@ -74,16 +74,16 @@ window#waybar {
 }
 
 .tag.occupied {
-  border-bottom: 2px solid #68647e;
-  color: #8a8498;
+  border-bottom: 2px solid @muted;
+  color: #a6a69c;
 }
 
 .tag.occupied label {
-  color: #8a8498;
+  color: #a6a69c;
 }
 
 .tag.focused {
-  background-color: #262236;
+  background-color: #282727;
   border-bottom: 2px solid @purple;
   color: @white;
 }
