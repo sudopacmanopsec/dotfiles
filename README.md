@@ -25,7 +25,7 @@ cd ~/dotfiles
 ./install.sh
 ```
 
-The installer copies the `mango/`, `mako/`, `rofi/` and `waybar/` directories into `${XDG_CONFIG_HOME:-~/.config}`. Existing destination directories are backed up with a timestamp suffix before the files are copied.
+The installer copies the `mango/`, `dunst/`, `rofi/` and `waybar/` directories into `${XDG_CONFIG_HOME:-~/.config}`. Existing destination directories are backed up with a timestamp suffix before the files are copied.
 
 waybar needs: playerctl and jq
 
