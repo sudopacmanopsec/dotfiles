@@ -1,0 +1,43 @@
+window {
+    location: northeast;
+    anchor: northeast;
+    x-offset: -6px;
+    y-offset: 175px;
+    width: 360px;
+    border: 2px;
+    border-color: #8ba4b0;
+    border-radius: 0px;
+    background-color: #181616;
+    padding: 6px;
+}
+
+mainbox {
+    children: [ listview ];
+    background-color: transparent;
+}
+
+listview {
+    lines: 3;
+    fixed-height: false;
+    dynamic: true;
+    spacing: 4px;
+    background-color: transparent;
+    border: 0px;
+}
+
+element {
+    padding: 4px 8px;
+    background-color: transparent;
+    text-color: #c5c9c5;
+}
+
+element selected {
+    background-color: #393836;
+    text-color: #c5c9c5;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    font: "Iosevka Nerd Font Propo 10";
+}
