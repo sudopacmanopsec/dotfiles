@@ -11,7 +11,7 @@ STAMP=$(date +%Y%m%d-%H%M%S)
 
 mkdir -p "$CONFIG"
 
-for name in waybar mako mango rofi; do
+for name in waybar dunst mango rofi; do
     src="$REPO/$name"
     dest="$CONFIG/$name"
 
@@ -37,6 +37,11 @@ if [ -d "$CONFIG/waybar/scripts" ]; then
         [ -f "$script" ] || continue
         chmod +x "$script"
     done
+fi
+
+# Ensure Dunst scripts are executable.
+if [ -f "$CONFIG/dunst/firefox-music.sh" ]; then
+    chmod +x "$CONFIG/dunst/firefox-music.sh"
 fi
 
 echo
