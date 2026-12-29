@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal Wayland desktop configuration themed with [Lume](https://github.com/danfry1/lume).
+Personal Wayland desktop configuration themed with kanagawa dragon
 
 This repository contains my MangoWM setup and supporting desktop configurations. It is tailored to my machines, so review the application commands, monitor settings, file paths and dependencies before using it.
 
@@ -10,9 +10,8 @@ This repository contains my MangoWM setup and supporting desktop configurations.
 | --- | --- |
 | `mango/` | MangoWM configuration, keybindings and autostart |
 | `waybar/` | Waybar configuration, styling and scripts |
-| `mako/` | Notification daemon configuration |
+| `dunst/` | Notification daemon configuration |
 | `rofi/` | Rofi launcher theme and wallpaper script |
-| `firefox/` | Firefox theme customisation files |
 
 The terminal and editor configurations are maintained in separate repositories.
 
@@ -27,6 +26,8 @@ cd ~/dotfiles
 ```
 
 The installer copies the `mango/`, `mako/`, `rofi/` and `waybar/` directories into `${XDG_CONFIG_HOME:-~/.config}`. Existing destination directories are backed up with a timestamp suffix before the files are copied.
+
+waybar needs: playerctl and jq
 
 The Firefox files are not installed automatically. Apply them manually to the appropriate browser profile.
 
@@ -48,12 +49,11 @@ Install the components you use; some are only needed for particular keybindings,
 **Desktop components**
 - MangoWM
 - Waybar
-- Mako
+- Dunst
 - Rofi
 
 **Applications and utilities referenced by the configs**
 - `alacritty` — MangoWM terminal keybinding
-- `foot` — terminal launched by Waybar actions
 - `librewolf` — browser keybinding
 - `thunar` — file-manager keybinding
 - `cliphist` and `wl-clipboard` — clipboard history and `wl-copy`/`wl-paste`
