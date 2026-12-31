@@ -42,6 +42,7 @@ window#waybar {
 #temperature,
 #network,
 #pulseaudio,
+#battery,
 #clock {
   background-color: @surface;
   border: 1px solid @border;
@@ -59,45 +60,48 @@ window#waybar {
 }
 
 /* Mango tags */
-.tag {
-  background-color: @surface;
-  border: 1px solid @border;
-  margin: 3px 1px;
-  padding: 0 10px;
-  min-width: 10px;
-  color: @muted;
+#workspaces {
+  background-color: transparent;
 }
 
-.tag label {
+#workspaces button {
+  all: initial;
+  font-family: 'JetBrainsMono Nerd Font Propo';
+  font-size: 12px;
+  background-color: @surface;
+  border: 1px solid @border;
+  margin: 3px 2px;
+  padding: 0 10px;
+  min-width: 10px;
+}
+
+#workspaces button label {
   color: @muted;
   background-color: transparent;
 }
 
-.tag.occupied {
+#workspaces button:not(.empty) {
   border-bottom: 2px solid @muted;
+}
+
+#workspaces button:not(.empty) label {
   color: #a6a69c;
 }
 
-.tag.occupied label {
-  color: #a6a69c;
-}
-
-.tag.focused {
+#workspaces button.active {
   background-color: #282727;
   border-bottom: 2px solid @purple;
+}
+
+#workspaces button.active label {
   color: @white;
 }
 
-.tag.focused label {
-  color: @white;
-}
-
-.tag.urgent {
+#workspaces button.urgent {
   border-bottom: 2px solid @red;
-  color: @red;
 }
 
-.tag.urgent label {
+#workspaces button.urgent label {
   color: @red;
 }
 
@@ -156,6 +160,11 @@ window#waybar {
 #network.disconnected { color: @red; }
 #pulseaudio   { color: @purple; }
 #pulseaudio.muted { color: @muted; }
+
+#battery          { color: @fg; }
+#battery.charging { color: @green; }
+#battery.warning:not(.charging)  { color: @yellow; }
+#battery.critical:not(.charging) { color: @red; }
 
 #clock {
   color: @yellow;

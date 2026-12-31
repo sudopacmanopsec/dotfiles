@@ -32,11 +32,9 @@ for name in waybar dunst mango rofi; do
 done
 
 # Ensure Waybar scripts are executable.
-if [ -d "$CONFIG/waybar/scripts" ]; then
-    for script in "$CONFIG/waybar/scripts/"*; do
-        [ -f "$script" ] || continue
-        chmod +x "$script"
-    done
+# Ensure the Waybar music script is executable.
+if [ -f "$CONFIG/waybar/music.sh" ]; then
+    chmod +x "$CONFIG/waybar/music.sh"
 fi
 
 # Ensure Dunst scripts are executable.

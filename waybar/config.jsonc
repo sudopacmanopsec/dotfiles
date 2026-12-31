@@ -6,15 +6,7 @@
   "height": 30,
   "modules-left": [
     "custom/tux",
-    "custom/tag1",
-    "custom/tag2",
-    "custom/tag3",
-    "custom/tag4",
-    "custom/tag5",
-    "custom/tag6",
-    "custom/tag7",
-    "custom/tag8",
-    "custom/tag9",
+    "mango/workspaces",
     "custom/music",
     "wlr/taskbar"
   ],
@@ -26,6 +18,7 @@
     "temperature",
     "network",
     "pulseaudio",
+    "battery",
     "clock"
   ],
   "wlr/taskbar": {
@@ -40,30 +33,29 @@
     "format": "",
     "tooltip": false,
     "on-click": "rofi -show drun",
-    "on-click-right": "foot"
+    "on-click-right": "alacritty"
   },
   "custom/music": {
-    "exec": "~/.config/waybar/scripts/music.sh",
+    "exec": "sh ~/.config/waybar/music.sh",
     "return-type": "json",
     "format": "{text}",
     "max-length": 40,
     "tooltip": true,
-    "on-click": "~/.config/waybar/scripts/music-click.sh",
+    "on-click": "playerctl play-pause",
     "on-click-middle": "playerctl previous",
-    "on-click-right": "playerctl next",
-    "on-double-click": "~/.config/waybar/scripts/music-click.sh double"
+    "on-click-right": "playerctl next"
   },
   "cpu": {
     "format": " {usage}%",
     "interval": 3,
     "tooltip": false,
-    "on-click": "foot -e btop"
+    "on-click": "alacritty -e btop"
   },
   "memory": {
     "format": "󰍛 {used:0.1f}G",
     "interval": 5,
     "tooltip-format": "{used:0.1f}G / {total:0.1f}G used ({percentage}%)",
-    "on-click": "foot -e btop"
+    "on-click": "alacritty -e btop"
   },
   "temperature": {
     "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
@@ -71,7 +63,7 @@
     "format": " {temperatureC}°",
     "interval": 5,
     "tooltip": false,
-    "on-click": "foot -e btop"
+    "on-click": "alacritty -e btop"
   },
   "network": {
     "format-wifi": "",
@@ -81,7 +73,7 @@
     "tooltip-format-ethernet": "{ifname}",
     "tooltip-format-disconnected": "Disconnected",
     "interval": 3,
-    "on-click": "foot -e nmtui"
+    "on-click": "alacritty -e nmtui"
   },
   "pulseaudio": {
     "format": "{icon} {volume}",
@@ -98,6 +90,19 @@
     "on-click": "pavucontrol",
     "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
   },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-charging": "\uf0e7 {capacity}%",
+    "format-plugged": "\uf1e6 {capacity}%",
+    "format-full": "\uf240 {capacity}%",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    "tooltip-format": "{timeTo}",
+    "interval": 10,
+    "states": {
+      "warning": 20,
+      "critical": 10
+    }
+  },
   "tray": {
     "icon-size": 16,
     "spacing": 8
@@ -107,58 +112,9 @@
     "format-alt": "{:%A %e %B}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
   },
-  "custom/tag1": {
-    "exec": "~/.config/waybar/scripts/tag.sh 1",
-    "return-type": "json",
-    "format": "{}",
-    "on-click": "mmsg dispatch view,1"
-  },
-  "custom/tag2": {
-    "exec": "~/.config/waybar/scripts/tag.sh 2",
-    "return-type": "json",
-    "format": "{}",
-    "on-click": "mmsg dispatch view,2"
-  },
-  "custom/tag3": {
-    "exec": "~/.config/waybar/scripts/tag.sh 3",
-    "return-type": "json",
-    "format": "{}",
-    "on-click": "mmsg dispatch view,3"
-  },
-  "custom/tag4": {
-    "exec": "~/.config/waybar/scripts/tag.sh 4",
-    "return-type": "json",
-    "format": "{}",
-    "on-click": "mmsg dispatch view,4"
-  },
-  "custom/tag5": {
-    "exec": "~/.config/waybar/scripts/tag.sh 5",
-    "return-type": "json",
-    "format": "{}",
-    "on-click": "mmsg dispatch view,5"
-  },
-  "custom/tag6": {
-    "exec": "~/.config/waybar/scripts/tag.sh 6",
-    "return-type": "json",
-    "format": "{}",
-    "on-click": "mmsg dispatch view,6"
-  },
-  "custom/tag7": {
-    "exec": "~/.config/waybar/scripts/tag.sh 7",
-    "return-type": "json",
-    "format": "{}",
-    "on-click": "mmsg dispatch view,7"
-  },
-  "custom/tag8": {
-    "exec": "~/.config/waybar/scripts/tag.sh 8",
-    "return-type": "json",
-    "format": "{}",
-    "on-click": "mmsg dispatch view,8"
-  },
-  "custom/tag9": {
-    "exec": "~/.config/waybar/scripts/tag.sh 9",
-    "return-type": "json",
-    "format": "{}",
-    "on-click": "mmsg dispatch view,9"
+  "mango/workspaces": {
+    "format": "{index}",
+    "hide-empty": false,
+    "on-click": "activate"
   }
 }
