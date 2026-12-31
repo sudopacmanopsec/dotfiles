@@ -37,6 +37,10 @@ if [ -f "$CONFIG/waybar/music.sh" ]; then
     chmod +x "$CONFIG/waybar/music.sh"
 fi
 
+if [ -f "$CONFIG/waybar/layout.sh" ]; then
+    chmod +x "$CONFIG/waybar/layout.sh"
+fi
+
 # Ensure Dunst scripts are executable.
 if [ -f "$CONFIG/dunst/firefox-music.sh" ]; then
     chmod +x "$CONFIG/dunst/firefox-music.sh"

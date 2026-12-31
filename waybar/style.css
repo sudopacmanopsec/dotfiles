@@ -36,6 +36,7 @@ window#waybar {
 /* Shared pills */
 #custom-tux,
 #custom-music,
+#custom-layout,
 #tray,
 #cpu,
 #memory,
@@ -168,6 +169,14 @@ window#waybar {
 
 #clock {
   color: @yellow;
+  font-weight: 600;
+  border-bottom-color: @purple;
+}
+
+#custom-layout {
+  color: @purple;
+  min-width: 0;
+  padding: 0 6px;
   font-weight: 600;
   border-bottom-color: @purple;
 }
